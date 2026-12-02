@@ -57,13 +57,14 @@ Edge 全量音色有数百个，预置只放常用的；其余（比如日文 Na
 
 ## 实现说明与致谢
 
-- 协议与令牌实现移植自开源项目 [rany2/edge-tts](https://github.com/rany2/edge-tts) 7.4.2 的现行实现（`drm.py` / `protocol.py` / `communicate.py` / `text.py`），按 Bob 插件文档对接到 `$websocket` / `$data` / `$option` API。现行 Sec-MS-GEC v2 令牌的摘要不是标准 SHA-256，而是被混淆的定制摘要加一个 CS64 校验和；`main.js` 中为逐行移植，并已用原 Python 实现生成的参考向量逐字验证一致。
+- 协议与令牌实现移植自开源项目 [rany2/edge-tts](https://github.com/rany2/edge-tts) 7.4.2 的现行实现（`drm.py` / `protocol.py` / `communicate.py` / `text.py`），按 Bob 插件文档对接到 `$websocket` / `$data` / `$option` API。现行 Sec-MS-GEC v2 令牌的摘要不是标准 SHA-256，而是被混淆的定制摘要加一个 CS64 校验和；`main.js` 中为逐行移植，并已用原 Python 实现生成的参考向量逐字验证一致（见 `tests/`，`node tests/test.js` 可复跑）。
 - 代码里包含一个随 Edge 浏览器公开分发的客户端标识常量（`TRUSTED_CLIENT_TOKEN`，所有 Edge TTS 开源客户端内置同一值），这不是任何人的密钥；本插件不涉及用户凭据。
 - Bob 的插件体系本身参考了 JSBox 的设计，此处一并致谢。
 
 ## 文件
 
 - `main.js` / `info.json` — 插件源码（跑在 Bob 的 JavaScriptCore 环境里，无构建步骤；打包就是把这两个文件 zip 后改名为 `.bobplugin`）
+- `tests/` — 纯逻辑单测与 Python 原版参考向量
 - `LICENSE` — GPL-3.0
 
 ## 许可证
